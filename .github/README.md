@@ -7,8 +7,8 @@
 High-speed, ad-free anti-censorship VPN client for Windows, Android, and macOS powered by Mozilla's edge network and Fastly's global infrastructure over HTTP/2 and HTTP/3 tunnels.
 
 ### 📥 Direct Downloads
-* 🪟 **[Download ONYX VPN for Windows (.exe)](https://github.com/III85III/ONYX/releases/download/v1.1.20/ONYX-VPN-Setup.exe)**
-* 📱 **[Download ONYX VPN for Android (.apk)](https://github.com/III85III/ONYX/releases/download/v1.1.23/ONYX-VPN.apk)**
+* 🪟 **[Download ONYX VPN for Windows (.exe)](https://github.com/III85III/ONYX/releases/latest/download/ONYX-VPN-Setup.exe)** · [Portable (.zip)](https://github.com/III85III/ONYX/releases/latest/download/ONYX-Windows-x64.zip)
+* 📱 **[Download ONYX VPN for Android (.apk)](https://github.com/III85III/ONYX/releases/latest/download/ONYX-VPN.apk)**
 * 📦 **[View All Releases](https://github.com/III85III/ONYX/releases/latest)**
 
 ## Core Capabilities
