@@ -2713,6 +2713,11 @@
 
 
       const escapeText = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+      const countryFlag = (code) => {
+        const country = String(code || '').trim().toUpperCase();
+        if (!/^[A-Z]{2}$/.test(country)) return country === 'FASTEST' ? '⚡' : '🌐';
+        return String.fromCodePoint(...Array.from(country, (letter) => 127397 + letter.charCodeAt(0)));
+      };
       const renderServers = () => {
 
         const q = (document.getElementById('server-search').value || '').toLowerCase();
@@ -2723,7 +2728,7 @@
 
           <button type="button" data-srv="${escapeText(s.name)}" class="w-full px-3 py-2 rounded-xl flex items-center justify-between text-[11px] ${s.name === selectedServer ? 'bg-white/15 border border-white/25 text-white font-medium' : 'bg-white/[0.025] text-slate-300 hover:bg-white/[0.07]'}">
 
-            <span>${escapeText(s.name)}</span>
+            <span class="flex min-w-0 items-center gap-2"><span class="text-base leading-none" aria-hidden="true">${countryFlag(s.code)}</span><span class="truncate">${escapeText(s.name)}</span></span>
 
             <span class="font-mono text-[10px] text-emerald-300">${s.testing ? '...' : s.ping > 0 ? `${s.ping} ms` : '—'}</span>
 
