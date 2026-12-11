@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "display_version": "1.1.33",
-  "changelog": "Added Easy Connect 1-tap connection, low CPU usage (<1%), 4-socket multi-part fast updater, and enlarged account action buttons.",
+  "display_version": "1.1.34",
+  "changelog": "Reduces unnecessary dashboard rendering while keeping live traffic readings and interactive animations.",
   "windows": {
-    "version": "1.1.33",
-    "url": "https://github.com/III85III/ONYX/releases/download/v1.1.33/ONYX-VPN-Setup.exe",
-    "size": 40861184,
-    "sha256": "852a33f23cbec94deb4e05c1a8fca995c4ad2cdc065e63971dda435118ad347d"
+    "version": "1.1.34",
+    "url": "https://github.com/III85III/ONYX/releases/download/v1.1.34/ONYX-VPN-Setup.exe",
+    "size": 41551360,
+    "sha256": "e256cad83f8c0c4c1c7ec895c9dffe10a1772de317bf9335c2f8816f23262945"
   },
   "android": {
-    "version": "1.1.33",
-    "version_code": 23063,
-    "url": "https://github.com/III85III/ONYX/releases/download/v1.1.33/ONYX-VPN.apk",
+    "version": "1.1.34",
+    "version_code": 23064,
+    "url": "https://github.com/III85III/ONYX/releases/download/v1.1.34/ONYX-VPN.apk",
     "size": 55083518,
-    "sha256": "96504c6d9305513169e18bfbfe736ac032615d20735a08dd11c39465491350b6",
-    "changelog": "Added Easy Connect 1-tap connection, free account retrieval, and connection stability enhancements."
+    "sha256": "f3e8688b0c136325b29fdeb7c340f5245d0736a8790b754edaf16bc9687bb650",
+    "changelog": "Reduces unnecessary dashboard rendering while keeping live traffic readings and interactive animations."
   }
 }
