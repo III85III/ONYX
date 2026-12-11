@@ -2180,8 +2180,6 @@
 
         this.resize();
 
-        window.addEventListener('resize', () => this.resize());
-
       }
 
       resize() {
@@ -2641,6 +2639,7 @@
       const dlHist = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
       const ulHist = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      let sparkDrawn = false;
 
       const drawSpark = () => {
 
@@ -3046,6 +3045,7 @@
         document.documentElement.style.setProperty('--bg-deep', t.cssBgDeep);
 
         wallpaper.targetTheme = t;
+        wakeAnimation(25);
 
         document.querySelectorAll('.swatch-btn').forEach((x, idx) => x.classList.toggle('active', idx === Number(b.dataset.themeIdx)));
 
@@ -3058,6 +3058,7 @@
       const setZen = (v) => {
 
         isZen = v; wallpaper.isZen = v; openDrawer(null);
+        wakeAnimation(25);
 
         document.body.classList.toggle('zen-mode', v);
 
@@ -3110,10 +3111,9 @@
         if (isZen) { setZen(false); return; }
 
         wallpaper.spawnRipple(e.clientX, e.clientY);
+        wakeAnimation(25);
 
       });
-
-      window.addEventListener('mousemove', (e) => { wallpaper.mousePos.x = e.clientX; wallpaper.mousePos.y = e.clientY; });
 
 
 
@@ -3191,6 +3191,7 @@
       const applyHostUpdate = (d) => {
         if (!d || typeof d !== 'object') return;
         if (d.notice) { showToast(d.notice); return; }
+        const previousConnState = connState;
         hostReady = !!d.ready && !d.preview;
         if (hostReady && !catalogsLoaded) { catalogsLoaded = true; sendHost({ action: 'REFRESH_CATALOGS' }); }
         if (d.state === 'connected' && connState !== 'active') setConnectedUI();
@@ -3206,7 +3207,7 @@
         }
         linkHealthReadout.textContent = d.ping && d.ping !== '-- ms' ? `Ping ${d.ping}` : 'Ping unavailable';
         dlReadout.textContent = `↓ ${d.download}`; ulReadout.textContent = `↑ ${d.upload}`;
-        wakeAnimation(15);
+        if (previousConnState !== connState) wakeAnimation(25);
         document.getElementById('mini-speed-text').textContent = `↓ ${d.download}`;
         dlTotalEl.textContent = `DL Total: ${d.totalDl}`; ulTotalEl.textContent = `UL Total: ${d.totalUl}`;
         document.getElementById('exit-ip-label').textContent = d.exitIp || '—';
@@ -3252,9 +3253,13 @@
           }
         }
         if (d.downRateBytes !== undefined && typeof drawSpark === 'function') {
-          dlHist.push(d.downRateBytes); dlHist.shift();
-          ulHist.push(d.upRateBytes || 0); ulHist.shift();
-          drawSpark();
+          const down = d.downRateBytes, up = d.upRateBytes || 0;
+          if (!sparkDrawn || dlHist.some(value => value !== down) || ulHist.some(value => value !== up)) {
+            dlHist.push(down); dlHist.shift();
+            ulHist.push(up); ulHist.shift();
+            drawSpark();
+            sparkDrawn = true;
+          }
         }
       };
       window.OnyxVPN = { updateState: applyHostUpdate };
@@ -3327,7 +3332,7 @@
 
       function wakeAnimation(count = 20) {
         idleFramesLeft = Math.max(idleFramesLeft, count);
-        if (!frame && !document.hidden) {
+        if (!frame && !timer && !document.hidden) {
           lastDraw = performance.now();
           frame = requestAnimationFrame(draw);
         }
@@ -3340,15 +3345,10 @@
         lastDraw = now;
         wallpaper.render(now * 0.001, dt);
 
-        if (connState === 'connecting') {
-          const interval = reducedMotion.matches ? 150 : 33;
-          timer = window.setTimeout(() => {
-            timer = 0;
-            if (!document.hidden && !frame) frame = requestAnimationFrame(draw);
-          }, interval);
-        } else if (idleFramesLeft > 0) {
-          idleFramesLeft--;
-          const interval = reducedMotion.matches ? 150 : 45;
+        const connecting = connState === 'connecting';
+        if (idleFramesLeft > 0) idleFramesLeft--;
+        if (connecting || idleFramesLeft > 0 || wallpaper.ripples.length > 0) {
+          const interval = reducedMotion.matches ? 150 : connecting ? 33 : 45;
           timer = window.setTimeout(() => {
             timer = 0;
             if (!document.hidden && !frame) frame = requestAnimationFrame(draw);
